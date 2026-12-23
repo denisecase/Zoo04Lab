@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>542 Zoo · Northwest Missouri State University</title>
+    <style>
+        body { margin: 0; background: #f6f4e8; color: #133e34; font: 1.1rem/1.5 system-ui, sans-serif; }
+        main { width: min(90%, 52rem); margin: 12vh auto; }
+        h1 { font: bold clamp(3rem, 10vw, 6rem)/1 Georgia, serif; margin: .3em 0; }
+        nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; margin-top: 3rem; }
+        a { padding: 2rem; background: #154d40; color: white; border-radius: 1rem; text-decoration: none; }
+        a + a { background: #ffce78; color: #233c33; }
+        strong { display: block; font-size: 1.6rem; margin-bottom: .5rem; }
+        a:hover strong, a:focus-visible strong { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <main>
+        Northwest Missouri State University
+        <h1>Welcome to the 542 Zoo!</h1>
+        Graduate students built this Zoo together, one Java class at a time.
+        <nav aria-label="Explore the Zoo">
+            <a href="zoo/index.html"><strong>Visit the Zoo →</strong>Choose an animal to see how it moves, sounds, and plays.</a>
+            <a href="edu/nwmissouri/zoo04lab/package-summary.html"><strong>Read the Javadocs →</strong>Explore the Java classes and methods behind the animals.</a>
+        </nav>
+    </main>
+</body>
+</html>
