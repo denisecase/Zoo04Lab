@@ -86,7 +86,7 @@ Open <http://127.0.0.1:8000/> and follow the Zoo and Javadoc links.
 Press Ctrl+C to stop the server.
 Use the JAR name from the current build if the version changes.
 
-The [Pages workflow](.github/workflows/pages.yml) runs Maven package, including tests, then [exports the site](pages/export.mjs) from the running JAR.
+The [Zoo deployment workflow](.github/workflows/deploy-zoo.yml) runs Maven package, including tests, then [exports the site](pages/export.mjs) from the running JAR.
 The exporter copies the historical Javadocs from docs/ and replaces only the staged index with the landing page.
 It converts MVC links to relative paths such as zoo/animal-24.html.
 The [site checks](pages/verify.mjs) compare exported menus and escaped demonstrations with the tested MVC preview and check links before Actions uploads target/pages/.

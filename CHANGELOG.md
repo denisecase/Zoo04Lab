@@ -10,6 +10,11 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+### Changed
+
+- Renamed the Zoo deployment workflow to `deploy-zoo.yml` and standardized workflow headings and step labels.
+- Updated the project history and removed references to the retired hosting service.
+
 ---
 
 ## [2.2.0] - 2026-12-23
@@ -28,7 +33,7 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 
 ### Removed
 
-- Retired Heroku deployment support and removed its launch and runtime configuration.
+- Removed the launch and runtime configuration for the retired deployment.
 
 ---
 

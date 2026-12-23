@@ -72,8 +72,7 @@ none of them had to build alone.
 
 ## Preserving Our Zoo
 
-Originally deployed on Heroku, our Zoo returned to the web
-in December 2026 through GitHub Pages.
+Our Zoo returned to the web in December 2026 through GitHub Pages.
 
 Online demonstrations are generated from the Java application.
 Visitors can explore the results using a web browser.
