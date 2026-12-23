@@ -16,13 +16,14 @@
 
     <groupId>edu.nwmissouri</groupId>
     <artifactId>Zoo04Lab</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <version>2.0.0</version>
     <packaging>jar</packaging>
     <name>Zoo04Lab</name>
     <description>Make our Zoo a Web app with Spring Boot (started with Spring Initialzr)</description>
     <url>https://zooweb.herokuapp.com/</url>
 
     <properties>
+        <surefireArgLine/>
         <start-class>edu.nwmissouri.zoo04lab.AppWeb</start-class>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <java.version>17</java.version>
@@ -83,14 +84,6 @@
             <type>jar</type>
         </dependency>
 
-        <!-- Add JaCoCo dependency so we can display test results -->
-
-        <dependency>
-            <groupId>org.jacoco</groupId>
-            <artifactId>jacoco-maven-plugin</artifactId>
-            <version>0.8.14</version>
-        </dependency>
-
         <!-- Add persistence for database (Heroku Postgres) features -->
 
         <dependency>
@@ -146,7 +139,7 @@
                 <configuration>
                     <forkCount>1</forkCount>
                     <reuseForks>true</reuseForks>
-                    <argLine>-Dfile.encoding=UTF-8</argLine>
+                    <argLine>@{surefireArgLine} -Dfile.encoding=UTF-8</argLine>
                 </configuration>
                 <executions>
                     <execution>
@@ -164,7 +157,7 @@
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
-                <version>0.8.7</version>
+                <version>0.8.15</version>
 
                 <executions>
 

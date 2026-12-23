@@ -17,5 +17,3 @@ README.md
 ROOT_FILES.txt
 SOURCE_NON_CUSTOMCLASS_FILES.txt
 system.properties
-UPDATE-TO-JAVA-17.md
-

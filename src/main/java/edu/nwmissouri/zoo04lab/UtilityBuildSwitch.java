@@ -20,7 +20,7 @@ import java.util.TreeMap;
 public class UtilityBuildSwitch {
 
     private static final String relativePathToPackage = "/src/main/java/edu/nwmissouri/zoo04lab";
-    private static final String nonAnimalsFileString = "SOURCE_NON_ANIMAL_FILES.txt";
+    private static final String nonAnimalsFileString = "SOURCE_NON_CUSTOMCLASS_FILES.txt";
 
     public static Map<Integer, String> getAllAnimalMap() {
 
@@ -30,7 +30,8 @@ public class UtilityBuildSwitch {
         // process all found files, outputing custom animal code
         File fileFolder = new File(getCustomAnimalPackagePathString());
         String[] filesArray = fileFolder.list();
-        Arrays.sort(filesArray);
+        // Match the original console order, including LionessGroup before LionGroup.
+        Arrays.sort(filesArray, String.CASE_INSENSITIVE_ORDER);
 
         // create local variables for n and animalMap (a data structure)
         int n = 1;
@@ -64,6 +65,8 @@ public class UtilityBuildSwitch {
         System.out.println("From all these in the package:");
         File fileFolder = new File(getCustomAnimalPackagePathString());
         String filesArray[] = fileFolder.list();
+        // Match the original console order, including LionessGroup before LionGroup.
+        Arrays.sort(filesArray, String.CASE_INSENSITIVE_ORDER);
         for (String s : filesArray) {
             System.out.println(s);
         }
@@ -147,7 +150,6 @@ public class UtilityBuildSwitch {
     private static String getCustomAnimalPackagePathString() {
         Path projectPath = Paths.get("").toAbsolutePath();
         String projectPathString = projectPath.normalize().toString() + relativePathToPackage;
-        System.out.println(projectPathString);
         return projectPathString;
     }
 

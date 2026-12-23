@@ -1,205 +1,381 @@
+# ============================================================
+# .gitignore (ALL-REPOS)
+# ============================================================
+# Updated: 2026-10-11
+#
+# WHAT: A Git configuration file that identifies files and directories
+#       that should not be included in the repository's version history.
+#       Git uses this file to determine which untracked files to ignore.
+#
+# WHEN: Use in professional repositories managed with Git.
+#       Git automatically applies these rules when working with files.
+#
+# WHY: Version the files we create and maintain for this project.
+#      Avoid tracking downloaded dependencies, generated output,
+#      temporary files, local settings, and sensitive information.
+#      Other projects maintain the source code and version history
+#      of their own dependencies.
+#
+# HOW: List file and directory patterns below.
+#      Patterns work across different languages, tools, and project types.
+#      Sections are organized by purpose for easier maintenance.
+#
+#      In VS Code, open the 'Outline view' in the Explorer sidebar to
+#      see and navigate the different sections of this file.
+#      Requires the recommended 'Comment Section Outline' extension
+#      (see .vscode/extensions.json).
+#
+# TOOLS: Git tracks changes to project files and maintains version history.
+#        .gitignore controls which untracked files Git ignores.
+#
+# SKILLS: Git, version control, repository management,
+#         file patterns, dependency management, and project maintenance.
+#
+# REQ: All professional GitHub project repositories MUST include .gitignore.
+# REQ: Never commit secrets or private credentials.
+#
+# OBS: .gitignore does not remove files already tracked by Git.
+# OBS: Dependency manifests and lockfiles should generally be committed
+#      even when downloaded dependencies are ignored.
+# OBS: Patterns for unused tools or languages are generally harmless.
+#
+# ALT: Repositories may customize ignores while preserving safety rules.
+# CUSTOM: Delete sections that are not needed for the project.
+# CUSTOM: Add project-specific patterns when necessary.
+#
+# ============================================================
+# === INTRO: How .gitignore patterns work ===
+# ============================================================
+# NOTE: .gitignore uses glob-style patterns, not regular expressions.
+#
+# /name
+# WHY: A leading slash anchors the pattern to the directory containing this
+# .gitignore file. In a repository-root .gitignore, /name matches only name
+# at the repository root.
+# EXAMPLE: /pyproject.toml.ruff ignores only the root-level temporary fragment.
+#
+# name/
+# WHY: A trailing slash means the pattern matches directories, not files.
+# EXAMPLE: bin/ ignores directories named bin and their contents.
+#
+# *.ext
+# WHY: An asterisk (*) matches any number of characters within one path component.
+# EXAMPLE: *.log ignores files ending in .log.
+#
+# **
+# WHY: A double asterisk (**) can match across directory levels.
+# EXAMPLE: **/src/**/_version.py matches generated _version.py files inside
+# src trees regardless of repository depth or package name.
+#
+# ?
+# WHY: A question mark (?) matches exactly one character within a path component.
+# EXAMPLE: temp?.txt matches temp1.txt and tempa.txt, but not temp10.txt.
+#
+# [abc]
+# WHY: Square brackets match one character from the listed set or range.
+# EXAMPLE: file[0-9].txt matches file0.txt through file9.txt.
+#
+# !pattern
+# WHY: An exclamation point (!) negates an earlier ignore rule and re-includes
+# a matching file when its parent directory has not itself been excluded.
+# EXAMPLE: !.env.example keeps the safe example file even though .env.* is ignored.
+#
+# # text
+# WHY: A leading # makes the line a comment unless the # is escaped.
+#
+# NOTE: Prefer the narrowest pattern that expresses the intent.
+# Anchored patterns such as /name are safer when
+# only a repository-root file should be ignored.
+# ============================================================
 
-# Created by https://www.gitignore.io/api/java,maven,eclipse,intellij+all,visualstudiocode
-# Edit at https://www.gitignore.io/?templates=java,maven,eclipse,intellij+all,visualstudiocode
+# ============================================================
+# === SECTION: UNIVERSAL ===
+# ============================================================
 
-# Ignore secrets
+# === Environment variables and secrets ===
+
+# WHY: Never commit credentials or environment-specific configuration.
+*.env
 .env
+.env.*
 
-.metadata
-bin/
-tmp/
-*.tmp
-*.bak
-*.swp
-*~.nib
-local.properties
-.settings/
-.loadpath
-.recommenders
+# WHY: Commit .env.example as a safe template showing which variables to set.
+# NOTE: Copy .env.example to .env locally and customize the local copy.
+!.env.example
 
-# External tool builders
-.externalToolBuilders/
 
-# Locally stored "Eclipse launch configurations"
-*.launch
+# === Private notes and local-only files ===
 
-# PyDev specific (Python IDE for Eclipse)
-*.pydevproject
+# WHY: Private working notes should remain local unless intentionally published.
+PRIVATE-NOTES.md
+PRIVATE_NOTES.md
 
-# CDT-specific (C/C++ Development Tooling)
-.cproject
+# WHY: The root-level refs directory holds local reference papers and source
+# materials that should be cited or linked to rather than committed.
+# NOTE: The leading slash limits this rule to the repository-root refs directory.
+# ALT: Commit only reference material that is intentionally redistributable and
+# appropriate to include in the repository.
+/refs/
 
-# CDT- autotools
-.autotools
 
-# Java annotation processor (APT)
-.factorypath
+# === Operating-system files ===
 
-# PDT-specific (PHP Development Tools)
-.buildpath
+# WHY: OS-generated metadata files are machine-specific and should not be tracked.
+.AppleDouble
+.DS_Store
+.LSOverride
+.Spotlight-V100/
+.Trashes
+._*
+Icon\r
+Thumbs.db
+desktop.ini
+ehthumbs.db
 
-# sbteclipse plugin
-.target
 
-# Tern plugin
-.tern-project
+# === Editors and IDEs ===
 
-# TeXlipse plugin
-.texlipse
-
-# STS (Spring Tool Suite)
-.springBeans
-
-# Code Recommenders
-.recommenders/
-
-# Annotation Processing
-.apt_generated/
-
-# Scala IDE specific (Scala & Java development for Eclipse)
-.cache-main
-.scala_dependencies
-.worksheet
-
-# Eclipse Core
-.project
-
-# JDT-specific (Eclipse Java Development Tools)
-.classpath
-
-# Annotation Processing
-.apt_generated
-
-.sts4-cache/
-
-# Covers JetBrains IDEs: IntelliJ, RubyMine, PhpStorm, AppCode, PyCharm, CLion, Android Studio and WebStorm
-# Reference: https://intellij-support.jetbrains.com/hc/en-us/articles/206544839
-
-# User-specific stuff
-.idea/**/workspace.xml
-.idea/**/tasks.xml
-.idea/**/usage.statistics.xml
-.idea/**/dictionaries
-.idea/**/shelf
-
-# Generated files
-.idea/**/contentModel.xml
-
-# Sensitive or high-churn files
-.idea/**/dataSources/
-.idea/**/dataSources.ids
-.idea/**/dataSources.local.xml
-.idea/**/sqlDataSources.xml
-.idea/**/dynamic.xml
-.idea/**/uiDesigner.xml
-.idea/**/dbnavigator.xml
-
-# Gradle
-.idea/**/gradle.xml
-.idea/**/libraries
-
-# Gradle and Maven with auto-import
-# When using Gradle or Maven with auto-import, you should exclude module files,
-# since they will be recreated, and may cause churn.  Uncomment if using
-# auto-import.
-# .idea/modules.xml
-# .idea/*.iml
-# .idea/modules
-# *.iml
-# *.ipr
-
-# CMake
-cmake-build-*/
-
-# Mongo Explorer plugin
-.idea/**/mongoSettings.xml
-
-# File-based project format
-*.iws
-
-# IntelliJ
-out/
-
-# mpeltonen/sbt-idea plugin
-.idea_modules/
-
-# JIRA plugin
-atlassian-ide-plugin.xml
-
-# Cursive Clojure plugin
-.idea/replstate.xml
-
-# Crashlytics plugin (for Android Studio and IntelliJ)
-com_crashlytics_export_strings.xml
-crashlytics.properties
-crashlytics-build.properties
-fabric.properties
-
-# Editor-based Rest Client
-.idea/httpRequests
-
-# Android studio 3.1+ serialized cache file
-.idea/caches/build_file_checksums.ser
-
-# Ignores the whole .idea folder and all .iml files
-# See https://github.com/joeblau/gitignore.io/issues/186 and https://github.com/joeblau/gitignore.io/issues/360
-
+# WHY: IDE metadata is generally machine-local and should not be tracked.
+*.code-workspace
 .idea/
 
-# Reason: https://github.com/joeblau/gitignore.io/issues/186#issuecomment-249601023
 
-*.iml
-modules.xml
-.idea/misc.xml
-*.ipr
+# === VS Code ===
 
-# Sonarlint plugin
-.idea/sonarlint
+# WHY: Ignore editor state by default while allowing shared project configuration.
+# NOTE: Use .vscode/* (contents), not .vscode/ (directory). Git will not
+# re-include a file whose parent directory is excluded.
+.vscode/*
+!.vscode/ABOUT_THIS_FOLDER.md
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/*.code-snippets
 
-# Compiled class file
-*.class
 
-# Log file
+# === Temporary, lock, and swap files ===
+
+# WHY: Temporary and swap files are machine-local noise and create meaningless diffs.
+*.swo
+*.swp
+*.tmp
+*~
+
+# WHY: Microsoft Office creates temporary owner/lock files beside open documents.
+# NOTE: These patterns cover Word, Excel, and PowerPoint temporary files without
+# ignoring the actual Office documents.
+~$*.doc*
+~$*.xls*
+~$*.ppt*
+
+# WHY: LibreOffice and OpenOffice create temporary lock files beside open documents.
+.~lock.*#
+
+
+# === Logs and generated runtime output ===
+
+# WHY: Ignore logs and runtime output by default.
+# ALT: Explicitly re-include a specific log only when it is intentionally used
+# as project evidence.
 *.log
+logs/
+# !/project.log
 
-# BlueJ files
-*.ctxt
 
-# Mobile Tools for Java (J2ME)
-.mtj.tmp/
+# === Generic caches ===
 
-# Package Files #
+# WHY: Generic caches are machine-local and should not be tracked.
+.cache/
+
+
+# === Generic bin (binary) folder ===
+
+# WHY: The root-level bin directory contains generated executable or build output.
+# NOTE: The leading slash limits this rule to the repository-root bin directory
+# and avoids ignoring a nested source directory that happens to be named bin.
+/bin/
+
+
+# ============================================================
+# === SECTION: PROJECT DOCS ===
+# ============================================================
+
+# WHY: Static site build output is generated from the documentation source.
+# NOTE: Zensical uses site/ as the generated site output directory.
+site/
+
+# ============================================================
+# === SECTION: PYTHON ===
+# ============================================================
+
+# === Python environments ===
+
+# WHY: Virtual environments are machine-local and reproducible from project files.
+.venv/
+venv/
+
+
+# === Python project state ===
+
+# REQ: Do NOT git ignore .python-version.
+# WHY: Commit .python-version to declare the Python version used by the project.
+
+# REQ: Do NOT git ignore uv.lock.
+# WHY: Commit uv.lock to preserve the resolved dependency environment and use it
+# in CI/CD pipelines.
+
+# WHY: Generated SCM version modules should not be tracked.
+# NOTE: This recursive pattern works regardless of repository depth or package name.
+**/src/**/_version.py
+
+
+# === Python bytecode ===
+
+# WHY: Python bytecode is generated automatically and is machine-specific.
+*.pyc
+*.pyd
+*.pyo
+__pycache__/
+
+
+# === Python build and packaging artifacts ===
+
+# WHY: Build and packaging artifacts are generated from project source.
+*.egg
+*.egg-info/
+*.whl
+.eggs/
+build/
+dist/
+
+
+# === Python testing and coverage output ===
+
+# WHY: Test and coverage reports are generated and can be reproduced.
+.coverage
+.coverage.*
+.pytest_cache/
+htmlcov/
+coverage.xml
+coverage.json
+coverage.lcov
+
+
+# === Python tooling caches ===
+
+# WHY: Tooling caches improve local performance but should not be tracked.
+.mypy_cache/
+.pytype/
+.ruff_cache/
+.tox/
+
+
+# === Python notebooks and marimo ===
+
+# WHY: Jupyter notebook checkpoint state is generated.
+.ipynb_checkpoints/
+
+# REQ: Do NOT git ignore layouts/ when using marimo custom layouts.
+# WHY: Marimo layout files are project source and should be version controlled.
+
+# REQ: Do NOT git ignore public/ when it contains source assets or data
+# used by marimo or WASM applications.
+# WHY: These files may be required to reproduce or publish the application.
+
+
+# ============================================================
+# === SECTION: NODE ===
+# ============================================================
+# Some tooling and projects require Node.js and its dependencies.
+
+# WHY: Node dependencies are restored from package-lock.json with npm ci.
+node_modules/
+
+# REQ: Do NOT git ignore package-lock.json.
+# WHY: Commit package-lock.json to preserve reproducible Node dependency
+# resolution and use it in CI/CD pipelines.
+
+
+# === Node package-manager caches ===
+
+# WHY: Package-manager caches are machine-local and should not be tracked.
+.npm/
+.pnpm-store/
+.yarn/cache/
+.yarn/unplugged/
+.yarn/build-state.yml
+.yarn/install-state.gz
+
+# ============================================================
+# === SECTION: TYPESCRIPT AND JAVASCRIPT ===
+# ============================================================
+
+# === TypeScript and JavaScript build output ===
+
+# WHY: Compiled JavaScript output is generated from TypeScript source.
+out/
+
+# WHY: TypeScript incremental build metadata is generated.
+*.tsbuildinfo
+
+
+# === TypeScript and JavaScript tooling caches ===
+
+# WHY: Tooling caches and generated coverage output should not be tracked.
+.eslintcache
+.nyc_output/
+coverage/
+
+
+# === VS Code extension test and package output ===
+
+# WHY: VS Code extension test-host files are generated by @vscode/test-electron.
+.vscode-test/
+
+# WHY: VSIX packages are generated release artifacts.
+*.vsix
+
+# ============================================================
+# === SECTION: COMPUTER-CHECKED MATHEMATICAL PROOFS (LEAN) ===
+# ============================================================
+
+# === Lean ===
+
+# WHAT: Lean is a programming language and proof assistant used to
+#       express mathematical definitions, theorems, and proofs.
+#       It can also verify properties of software and logical systems.
+#       Lean checks whether formal proofs satisfy their stated rules.
+#
+# WHY: Lake, Lean's project and build tool, generates build files
+#      and downloads dependencies that do not need to be committed.
+.lake/
+lake-packages/
+/docbuild/
+
+
+# ============================================================
+# === SECTION: CUSTOM GENERATED ARTIFACTS ===
+# ============================================================
+
+# === Generated files for supported repositories ===
+
+# WHY: Generated analytics and guide-context artifacts should be rebuilt rather
+# than committed.
+# NOTE: These entries are harmless in repositories that do not generate them.
+docs/assets/data/view-analytics.json
+docs/assets/data/guide-context.json
+# marimo WASM export; built at deploy time, not committed
+docs/app/
+
+# Maven, Java and local IDE output
+target/
+*.class
 *.jar
 *.war
-*.nar
-*.ear
-*.zip
-*.tar.gz
-*.rar
-
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
-
-target/
-pom.xml.tag
-pom.xml.releaseBackup
-pom.xml.versionsBackup
-pom.xml.next
-release.properties
-dependency-reduced-pom.xml
-buildNumber.properties
-.mvn/timing.properties
-.mvn/wrapper/maven-wrapper.jar
-.flattened-pom.xml
-
-.vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
-
-# Ignore all local history of files
-.history
-
-# End of https://www.gitignore.io/api/java,maven,eclipse,intellij+all,visualstudiocode
+.classpath
+.project
+.settings/
 /nbproject/
+/Zoo04Lab-048ab83-baseline.zip

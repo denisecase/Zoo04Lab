@@ -6,9 +6,9 @@ package edu.nwmissouri.zoo04lab;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
-import org.junit.Before;
-import org.junit.Test;
-import static org.junit.Assert.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.AfterEach;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
@@ -20,7 +20,14 @@ public class FrogTest {
     public FrogTest() {
     }
     
-    @Before
+    private final PrintStream original = System.out;
+
+    @AfterEach
+    void restoreOutput() {
+        System.setOut(original);
+    }
+
+    @BeforeEach
     public void setUp() {
         System.setOut(new PrintStream(outputStreamCaptor));
     }

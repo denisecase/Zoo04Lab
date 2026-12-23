@@ -96,17 +96,22 @@ public class AppController {
         return "vehicles";
     }
 
-    private String getCustomAnimalGroup(String id) {
-        // Create a stream to hold the output
-        var newStream = new ByteArrayOutputStream();
-        var newPrintStream = new PrintStream(newStream);
-        // IMPORTANT: Save the old System.out!
-        PrintStream old = System.out;
-        // Tell Java to use your special stream
-        System.setOut(newPrintStream);
+    private static synchronized String getCustomAnimalGroup(String id) {
+        int intID = Integer.parseInt(id);
+        var bytes = new ByteArrayOutputStream();
+        PrintStream original = System.out;
+        try (var output = new PrintStream(bytes, false, java.nio.charset.StandardCharsets.UTF_8)) {
+            System.setOut(output);
+            try {
+                demonstrate(intID);
+            } finally {
+                System.setOut(original);
+            }
+        }
+        return bytes.toString(java.nio.charset.StandardCharsets.UTF_8);
+    }
 
-        var intID = Integer.parseInt(id);
-
+    private static void demonstrate(int intID) {
         switch (intID) {
 
             case 1 -> {
@@ -352,11 +357,5 @@ public class AppController {
             default -> {
             }
         }
-
-        // Put things back
-        System.out.flush();
-        System.setOut(old);
-        String stringOutput = newStream.toString();
-        return stringOutput;
     }
 }

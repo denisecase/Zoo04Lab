@@ -1,3 +1,4 @@
+package edu.nwmissouri.zoo04lab;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.BeforeEach;

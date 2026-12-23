@@ -24,7 +24,7 @@ public class UtilityAuthors {
 
     // private data
     private static final String relativePathToPackage = "/src/main/java/edu/nwmissouri/zoo04lab";
-    private static final String nonCustomClassFileString = "SOURCE_NON_ANIMAL_FILES.txt";
+    private static final String nonCustomClassFileString = "SOURCE_NON_CUSTOMCLASS_FILES.txt";
 
     public static void main(String[] args) {
         try {

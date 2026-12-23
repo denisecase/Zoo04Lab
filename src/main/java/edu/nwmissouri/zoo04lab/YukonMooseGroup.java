@@ -34,8 +34,9 @@ public static void run() {
 System.out.println("HELOOOOOOOOOOOOOOOOOOOO");
 System.out.println("Hey - look at the YukonMooses!");
 myYukonMooseGroup.forEach(yukonMoose -> {
-yukonMoose.speak();
-yukonMoose.move();
+// Use the student's implemented demonstrations. speak() and move() are stubs.
+yukonMoose.size();
+yukonMoose.tHeight();
 });
 System.out.println("Nice YukonMooses - that was fun!");
 System.out.println("HELLOOOOOOOOOOOOOOOOOO");
