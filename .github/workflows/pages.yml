@@ -29,7 +29,7 @@ jobs:
         with:
           distribution: temurin
           java-version: ${{ steps.java.outputs.version }}
-      - name: Package and render the Zoo
+      - name: Package, render and verify the Zoo before upload
         run: |
           ./mvnw -B package
           node pages/export.mjs target/*.jar

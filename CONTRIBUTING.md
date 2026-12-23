@@ -70,6 +70,31 @@ sh mvnw verify
 
 ## Preview the Zoo
 
+### Preview the published layout
+
+After Maven verification succeeds, run the Pages exporter from the repository root.
+This optional step uses Node.js with built-in fetch (tested with Node.js 24).
+No npm install is required.
+
+```powershell
+node pages/export.mjs target/Zoo04Lab-2.0.0.jar
+jwebserver -b 127.0.0.1 -p 8000 -d target/pages
+```
+
+Wait for the verification message before starting the server.
+Open <http://127.0.0.1:8000/> and follow the Zoo and Javadoc links.
+Press Ctrl+C to stop the server.
+Use the JAR name from the current build if the version changes.
+
+The [Pages workflow](.github/workflows/pages.yml) runs Maven package, including tests, then [exports the site](pages/export.mjs) from the running JAR.
+The exporter copies the historical Javadocs from docs/ and replaces only the staged index with the landing page.
+It converts MVC links to relative paths such as zoo/animal-24.html.
+The [site checks](pages/verify.mjs) compare exported menus and escaped demonstrations with the tested MVC preview and check links before Actions uploads target/pages/.
+Local serving mounts that directory at the server root, while GitHub mounts it at /Zoo04Lab/.
+Never publish output from a failed build or export.
+
+### Preview with the JDK alone
+
 After verification succeeds, start the JDK file server from the repository root on any platform.
 
 ```text
@@ -83,7 +108,9 @@ ZooSiteTest renders the Spring MVC routes through Thymeleaf and compares each se
 It checks the menu and local links before writing pages under target/preview/Zoo04Lab/.
 If verification fails, inspect the selection in the test log before previewing again.
 A previous successful preview may still exist.
-The templates still load styles from external sites.
+This MVC preview uses paths such as /Zoo04Lab/animals/24/ and links to the hosted API.
+It omits the Pages landing page and bundled Javadocs.
+Both previews use the same self-contained template styles.
 
 ## Run the Console Application
 

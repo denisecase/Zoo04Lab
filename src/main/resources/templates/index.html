@@ -1,87 +1,101 @@
 <!DOCTYPE HTML>
-
+<html lang="en">
 <head>
-    <title>542 Zoo</title>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-
-    <!-- ul a flex container, set the flex-direction to row,
-    allow it to wrap by applying flex-wrap: wrap and set a gap -->
-    <style>
-        main {
-            display: flex;
-            flex-direction: row;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-    </style>
+  <title th:text="${animal == null ? 'Choose an animal' : animal} + ' | 542 Zoo'">542 Zoo</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style th:fragment="styles">
+    body { background: #f6f4e8; color: #133e34; font: 1.1rem/1.6 system-ui, sans-serif; margin: 0; overflow-wrap: anywhere; }
+    main, header, footer { width: min(92%, 68rem); margin: 1.5rem auto; }
+    article { max-width: 64ch; }
+    h1, h2, h3 { font-family: Georgia, serif; line-height: 1.15; }
+    h1 { font-size: clamp(2rem, 6vw, 3.5rem); margin: .4em 0; }
+    h2 { margin-top: 1.6em; }
+    a { color: #075446; text-underline-offset: .2em; }
+    a:hover { text-decoration-thickness: .16em; }
+    a:focus-visible { outline: 3px solid #873500; outline-offset: 3px; }
+    nav, footer { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+    nav a, footer a { padding: .6rem 0; }
+    .menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .75rem; }
+    .menu a { padding: .8rem 1rem; border: 1px solid #497165; border-radius: .6rem; background: white; text-decoration: none; }
+    .menu a:hover { background: #ffce78; color: #133e34; }
+    .menu [aria-current] { background: #154d40; color: white; font-weight: bold; text-decoration: underline; }
+    .animal-demo {
+      background: white;
+      border-left: .4rem solid #df9528;
+      padding: 1rem;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      line-height: 1.6;
+    }
+  </style>
 </head>
+
 <body>
-    <div class="px-4 py-5 my-5 text-center">
+  <header th:fragment="header">
+    <nav aria-label="Zoo">
+      <a href="/">542 Zoo</a>
+      <a href="/about">About us</a>
+      <a href="https://github.com/denisecase/Zoo04Lab/blob/main/OOP.md">Learn Java with the Zoo</a>
+    </nav>
+  </header>
+  <main>
+    <p>Hello, visitors!</p>
+    <h1 th:text="${greeting}"></h1>
+    <a href="#animals">Choose from [[${animalMap.size()}]] animals</a>
 
-        <p th:text="'Hello, vistors!'" />
-        <h1 th:text="${greeting}" />
-        <p th:text="'We have ' + ${animalMap.size()} + ' animals. Take a look:'" />
+    <section th:if="${animal != null}">
+      <h2 th:text="${id} + ' ' + ${animal}"></h2>
+      <div class="animal-demo" th:text="${customAnimalGroup}"></div>
+      <h3>Explore the Java code</h3>
+      <p>Which lines come from the group, and which come from an individual animal?</p>
+      <nav aria-label="Java resources" th:with="repo='https://github.com/denisecase/Zoo04Lab',pkg='/java/edu/nwmissouri/zoo04lab/',src=${repo + '/blob/main/src/main' + pkg}">
+        <a th:href="${src + animal + '.java'}">[[${animal}]].java</a>
+        <a th:href="${src + animal + 'Group.java'}">[[${animal}]]Group.java</a>
+        <a th:href="${src + 'Animal.java'}">Animal superclass</a>
+        <a th:href="'https://denisecase.github.io/Zoo04Lab/edu/nwmissouri/zoo04lab/' + ${animal} + '.html'">[[${animal}]] Javadoc</a>
+        <a th:each="test : ${tests}" th:href="${repo + '/blob/main/src/test' + pkg + test}" th:text="${test}"></a>
+        <a th:href="${repo + '/commits/main/src/main' + pkg + animal + '.java'}">[[${animal}]] contribution history</a>
+      </nav>
+    </section>
 
-        <aside th:if = "${id} >= 1">
-            <hr>
-            <p  th:text="${id} + ' ' + ${animalMap.get( __${id}__)}">
-            <p th:text="${customAnimalGroup}" />
-        </aside>
+    <h2 id="animals" tabindex="-1">Choose an animal</h2>
+    <nav class="menu" aria-labelledby="animals">
+      <a th:each="entry : ${animalMap}" th:attr="aria-current=${entry.key == id ? 'page' : null}"
+        th:href="@{/(id=${entry.key})}">[[${entry.key}]]-[[${entry.value}]]</a>
+    </nav>
 
-
-        <hr>
-
-        <main>
-            <th:block th:each="entry: ${animalMap}">
-                <a th:href="@{/(id=${entry.key})}"> [[${entry.key}]]-[[${entry.value}]]</a>
-            </th:block>
-        </main>
-
-        <hr>
-        <h1>Related Apps</h1>
-        <p>Heroku Links as they become available</p>
-
-        <p><a href="https://zooappvehicle.herokuapp.com/">04-Zoo Vehicles</a></p>
-        <p><a href="https://group10zoo.herokuapp.com/">10-Zoo Persons</a></p>
-
-        <hr>
-        <h1>Source Code</h1>
-        <p>For Related Apps</p>
-
-        <p><a href="https://github.com/bharathnw/ZooCostCalculator">01-Zoo Cost Calculator</a></p>
-        <p><a href="https://github.com/gorantla07/ZooRestaurant">02-Zoo Restaurant</a></p>
-        <p><a href="https://github.com/S545232/ZooGroup03">03-Zoo Visitors and Employees</a></p>
-        <p><a href="https://github.com/nagururehaman/ZooAppVehicle">04-Zoo Vehicles</a></p>
-        <p><a href="https://github.com/satheesheppalapelli/ZooGameApp">05-Zoo Games</a></p>
-        <p><a href="https://github.com/Bchamp21/ZooJestApp">06-Zoo Adventure and Water Rides</a></p>
-        <p><a href="https://github.com/Vamsi735/squad6">07-Zoo Humans</a></p>
-        <p><a href="https://github.com/vinay564/ZooRentalVehiclesApp">09-Zoo Rental Vehicles</a></p>
-        <p><a href="https://github.com/Dierale/ZooGroup10">10-Zoo Persons</a></p>
-        <p><a href="https://github.com/Hkdp-Omtri/ZooApp11">11-Zoo Rides</a></p>
-
-        <hr>
-        <p><a href="/games">See our games</a></p>
-        <p><a href="/persons">See our people</a></p>
-        <p><a href="/rides">See our rides</a></p>
-        <p><a href="/vehicles">See our vehicles</a></p>
-
-        <hr>
-        <p><a href="/about">About Us</a></p>
-        <p><a href="/">Return to Zoo</a></p>
-
-        <hr>
-        <p><a href="https://denisecase.github.io/Zoo04Lab/edu/nwmissouri/zoo04lab/package-summary.html" class="btn btn-warning">Read our API</a></p>
-        <p><a href="https://zooweb.herokuapp.com/" class="btn btn-primary">Deployed free on Heroku</a></p>
-        <p><a href="https://github.com/denisecase/Zoo04Lab" class="btn btn-success"><i class="fa fa-github"> </i> Check out our code on GitHub</a> </p>
-        <p><a href="https://denisecase.github.io/Zoo04Lab-Coverage/" class="btn btn-success"><i class="fa fa-github"> </i> Explore our test coverage</a> </p>
-
-    </div>
+    <h2>Related class projects</h2>
+    <nav aria-label="Project introductions">
+      <a href="/games">Games</a>
+      <a href="/persons">People</a>
+      <a href="/rides">Rides</a>
+      <a href="/vehicles">Vehicles</a>
+    </nav>
+    <h3>Historical source repositories</h3>
+    <p>These teams built separate applications. Some repositories and original deployments may be offline.</p>
+    <p><a href="https://github.com/bharathnw/ZooCostCalculator">01-Zoo Cost Calculator</a></p>
+    <p><a href="https://github.com/gorantla07/ZooRestaurant">02-Zoo Restaurant</a></p>
+    <p><a href="https://github.com/S545232/ZooGroup03">03-Zoo Visitors and Employees</a></p>
+    <p><a href="https://github.com/nagururehaman/ZooAppVehicle">04-Zoo Vehicles</a></p>
+    <p><a href="https://github.com/satheesheppalapelli/ZooGameApp">05-Zoo Games</a> (unavailable)</p>
+    <p><a href="https://github.com/Bchamp21/ZooJestApp">06-Zoo Adventure and Water Rides</a></p>
+    <p><a href="https://github.com/Vamsi735/squad6">07-Zoo Humans</a></p>
+    <p><a href="https://github.com/vinay564/ZooRentalVehiclesApp">09-Zoo Rental Vehicles</a> (unavailable)</p>
+    <p><a href="https://github.com/Dierale/ZooGroup10">10-Zoo Persons</a></p>
+    <p><a href="https://github.com/Hkdp-Omtri/ZooApp11">11-Zoo Rides</a></p>
+    <details>
+      <summary>Historical Heroku addresses (offline)</summary>
+      <p><a href="https://zooweb.herokuapp.com/">Original Zoo</a> (offline)</p>
+      <p><a href="https://zooappvehicle.herokuapp.com/">04-Zoo Vehicles</a></p>
+      <p><a href="https://group10zoo.herokuapp.com/">10-Zoo Persons</a></p>
+    </details>
+  </main>
+  <footer th:fragment="footer">
+    <a href="/">Return to Zoo</a>
+    <a href="https://denisecase.github.io/Zoo04Lab/edu/nwmissouri/zoo04lab/package-summary.html">Java API</a>
+    <a href="https://github.com/denisecase/Zoo04Lab">Zoo source code</a>
+    <a href="https://denisecase.github.io/Zoo04Lab-Coverage/">Historical test coverage</a>
+  </footer>
 </body>
 </html>
-
-
-
-

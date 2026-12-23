@@ -6,13 +6,14 @@
     <title>542 Zoo · Northwest Missouri State University</title>
     <style>
         body { margin: 0; background: #f6f4e8; color: #133e34; font: 1.1rem/1.5 system-ui, sans-serif; }
-        main { width: min(90%, 52rem); margin: 12vh auto; }
+        main { width: min(90%, 52rem); margin: 12vh auto; overflow-wrap: anywhere; }
         h1 { font: bold clamp(3rem, 10vw, 6rem)/1 Georgia, serif; margin: .3em 0; }
         nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; margin-top: 3rem; }
         a { padding: 2rem; background: #154d40; color: white; border-radius: 1rem; text-decoration: none; }
         a + a { background: #ffce78; color: #233c33; }
         strong { display: block; font-size: 1.6rem; margin-bottom: .5rem; }
         a:hover strong, a:focus-visible strong { text-decoration: underline; }
+        a:focus-visible { outline: 3px solid #873500; outline-offset: 3px; }
     </style>
 </head>
 <body>

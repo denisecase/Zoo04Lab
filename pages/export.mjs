@@ -1,4 +1,5 @@
 import { spawn } from 'node:child_process';
+import { verifySite } from './verify.mjs';
 import { cpSync, copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
 
 const site = 'target/pages';
@@ -44,14 +45,10 @@ try {
                 routes.set(match.slice(6, -1), target + '.html');
                 return 'href="' + target + '.html"';
             })
-            .replace('https://zooweb.herokuapp.com/', '../index.html')
-            .replace('Deployed free on Heroku', 'Zoo home');
+            .replaceAll('href="https://denisecase.github.io/Zoo04Lab/', 'href="../');
         writeFileSync(site + '/zoo/' + file, html);
     }
-    if (![...routes.keys()].some(route => route.startsWith('/?id='))) {
-        throw Error('No animal links found');
-    }
-    console.log('Rendered ' + routes.size + ' Zoo pages');
+    verifySite(site, new Set(routes.values()));
 } finally {
     server.kill();
 }

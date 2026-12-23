@@ -2,6 +2,9 @@ package edu.nwmissouri.zoo04lab;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.stream.Stream;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -35,9 +38,18 @@ public class AppController {
     public String index(
             @RequestParam(name = "id", required = false, defaultValue = "0") String idParam,
             Model model) {
-        model.addAttribute("id", idParam);
+        var menu = UtilityBuildSwitch.getAllAnimalMap();
+        int id = Integer.parseInt(idParam);
+        String animal = menu.get(id);
+        model.addAttribute("id", id);
+        model.addAttribute("animal", animal);
+        if (animal != null) {
+            var tests = Path.of("src/test/java/edu/nwmissouri/zoo04lab");
+            model.addAttribute("tests", Stream.of(animal + "Test.java", animal + "GroupTest.java")
+                    .filter(file -> Files.isRegularFile(tests.resolve(file))).toList());
+        }
         model.addAttribute("greeting", GREETING_MESSAGE);
-        model.addAttribute("animalMap", UtilityBuildSwitch.getAllAnimalMap());
+        model.addAttribute("animalMap", menu);
         model.addAttribute("customAnimalGroup", getCustomAnimalGroup(idParam));
         // associated with index.hmtl in src/main/resources/templates
         return "index";

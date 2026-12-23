@@ -10,6 +10,17 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+### Added
+
+- Linked animal demonstrations to Java source, contribution history, Javadocs, and available tests.
+- Verified the exported Pages site against the MVC preview before upload.
+
+### Changed
+
+- Preserved console whitespace and highlighted the selected animal in a responsive menu.
+- Replaced placeholder pages with project history and Java learning questions.
+- Expanded the object-oriented programming guide and local preview instructions.
+
 ---
 
 <!-- Earlier release example

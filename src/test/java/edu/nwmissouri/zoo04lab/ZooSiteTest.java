@@ -96,10 +96,11 @@ class ZooSiteTest {
         String html = result.getResponse().getContentAsString(UTF_8);
         if (expected != null) {
             assertEquals(expected, result.getModelAndView().getModel().get("customAnimalGroup"));
-            assertTrue(HtmlUtils.htmlUnescape(html).contains(expected), "Missing demonstration in HTML");
+            var demo = Pattern.compile("class=\"animal-demo\"[^>]*>([^<]*)<").matcher(html);
+            assertTrue(demo.find(), "Missing demonstration");
+            assertEquals(expected, HtmlUtils.htmlUnescape(demo.group(1)));
+            assertTrue(html.contains("aria-current=\"page\""));
         }
-        html = html.replace("https://zooweb.herokuapp.com/", "/")
-                   .replace("Deployed free on Heroku", "Zoo home");
         return LINK.matcher(html).replaceAll(match -> {
             String path = match.group(1);
             if (path.startsWith("/?id=")) {
@@ -118,9 +119,18 @@ class ZooSiteTest {
             }
             assertTrue(html.contains("href=\"" + BASE + "\""), page.getKey());
             if (page.getKey().equals(BASE) || page.getKey().startsWith(BASE + "animals/")) {
-                menu.forEach((id, name) -> assertTrue(html.contains(
-                        "href=\"" + BASE + "animals/" + id + "/\"> " + id + "-" + name), name));
+                var choices = Pattern.compile("href=\"" + BASE + "animals/(\\d+)/\"[^>]*>\\s*([^<]+)<")
+                        .matcher(html);
+                for (var entry : menu.entrySet()) {
+                    assertTrue(choices.find(), entry.getValue());
+                    assertEquals(entry.getKey().toString(), choices.group(1));
+                    assertEquals(entry.getKey() + "-" + entry.getValue(), choices.group(2).strip());
+                }
+                assertFalse(choices.find(), "Extra selection");
                 INFO.forEach(path -> assertTrue(html.contains("href=\"" + BASE + path + "/\""), path));
+            } else {
+                assertTrue(html.contains("<article>") && html.contains("https://github.com/"));
+                assertFalse(html.contains("To edit this file"));
             }
         }
         for (var page : pages.entrySet()) {

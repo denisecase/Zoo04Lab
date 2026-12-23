@@ -1,20 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <title>542 Zoo</title>
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
-
-    </head>
-    <body>
-        <div class="px-4 py-5 my-5 text-center">
-            <h1>About </h1> 
-            <p>This UI was added using Spring Boot.</p>
-            <p><a href="https://github.com/denisecase/Zoo04Lab">Visit Us on GitHub</a></p> 
-            <p>To edit this file, see src/main/resources/templates/about.html.</p>
-            <hr>
-            <p><a href="/">Return to Zoo</a></p> 
-        </div>
-    </body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About the 542 Zoo | 542 Zoo</title>
+    <style th:replace="~{index :: styles}"></style>
+  </head>
+  <body>
+    <header th:replace="~{index :: header}"></header>
+    <main>
+      <article>
+        <h1>About the 542 Zoo</h1>
+        <p>Graduate students at Northwest Missouri State University built this Zoo together in 542 Section 05.
+          Each animal shows how a student interpreted a shared Java class in an individual way.</p>
+        <p>Choose an animal and read its demonstration. Follow its class and group links to see who wrote the code and how the group creates objects and calls their methods.</p>
+        <h2>From Heroku to GitHub Pages</h2>
+        <p>The original Spring Boot site ran on Heroku and is now offline.
+          In December 2026 the Zoo returned on GitHub Pages. The build runs the Java demonstrations and saves their output as web pages, preserving student wording and attribution.</p>
+        <p><a href="https://github.com/denisecase/Zoo04Lab/graphs/contributors">Explore the contributors</a> or
+          <a href="https://github.com/denisecase/Zoo04Lab/blob/main/CONTRIBUTING.md">learn how to run the project</a>.</p>
+      </article>
+    </main>
+    <footer th:replace="~{index :: footer}"></footer>
+  </body>
 </html>
-<!-- https://javadeveloperzone.com/spring-boot/spring-boot-index-page-example/ -->
