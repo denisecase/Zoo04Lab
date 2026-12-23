@@ -25,7 +25,7 @@ jobs:
         run: |
           $pom = [xml](Get-Content pom.xml -Raw)
           "version=$($pom.project.properties.'java.version')" >> $env:GITHUB_OUTPUT
-      - uses: actions/setup-java@b56ac6b525152af1c4d92b3c8b41a3d9746ef98c
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: ${{ steps.java.outputs.version }}
@@ -33,7 +33,7 @@ jobs:
         run: |
           ./mvnw -B package
           node pages/export.mjs target/*.jar
-      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: target/pages
 
@@ -48,4 +48,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -6,14 +6,11 @@ uml
 .env-example
 .gitignore
 ClassDiagram2.puml
-HEROKU-DATA.md
 licenseheader.txt
 nb-configuration.xml
 OOP.md
 OUTCOMES.md
 pom.xml
-Procfile
 README.md
 ROOT_FILES.txt
 SOURCE_NON_CUSTOMCLASS_FILES.txt
-system.properties

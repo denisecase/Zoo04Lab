@@ -16,11 +16,11 @@
 
     <groupId>edu.nwmissouri</groupId>
     <artifactId>Zoo04Lab</artifactId>
-    <version>2.0.0</version>
+    <version>2.2.0</version>
     <packaging>jar</packaging>
     <name>Zoo04Lab</name>
     <description>Make our Zoo a Web app with Spring Boot (started with Spring Initialzr)</description>
-    <url>https://zooweb.herokuapp.com/</url>
+    <url>https://denisecase.github.io/Zoo04Lab/</url>
 
     <properties>
         <surefireArgLine/>
@@ -84,7 +84,7 @@
             <type>jar</type>
         </dependency>
 
-        <!-- Add persistence for database (Heroku Postgres) features -->
+        <!-- PostgreSQL and connection pooling -->
 
         <dependency>
             <groupId>org.postgresql</groupId>

@@ -77,7 +77,7 @@ This optional step uses Node.js with built-in fetch (tested with Node.js 24).
 No npm install is required.
 
 ```powershell
-node pages/export.mjs target/Zoo04Lab-2.0.0.jar
+node pages/export.mjs target/Zoo04Lab-2.2.0.jar
 jwebserver -b 127.0.0.1 -p 8000 -d target/pages
 ```
 
@@ -128,7 +128,7 @@ Enter N at the first prompt for a quick startup check.
 After verify succeeds, start the packaged Spring Boot app on either platform.
 
 ```text
-java -jar target/Zoo04Lab-2.0.0.jar --server.address=127.0.0.1
+java -jar target/Zoo04Lab-2.2.0.jar --server.address=127.0.0.1
 ```
 
 Open <http://127.0.0.1:8080/> and choose an animal.

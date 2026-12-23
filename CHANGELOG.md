@@ -10,6 +10,10 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+---
+
+## [2.2.0] - 2026-12-23
+
 ### Added
 
 - Linked animal demonstrations to Java source, contribution history, Javadocs, and available tests.
@@ -20,6 +24,11 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 - Preserved console whitespace and highlighted the selected animal in a responsive menu.
 - Replaced placeholder pages with project history and Java learning questions.
 - Expanded the object-oriented programming guide and local preview instructions.
+- Updated the Maven project URL to point to GitHub Pages.
+
+### Removed
+
+- Retired Heroku deployment support and removed its launch and runtime configuration.
 
 ---
 
@@ -134,7 +143,7 @@ Press Ctrl+C when finished.
 
 ```shell
 # java -jar target/Zoo04Lab-X.Y.Z.jar --server.address=127.0.0.1
-java -jar target/Zoo04Lab-2.0.0.jar --server.address=127.0.0.1
+java -jar target/Zoo04Lab-2.2.0.jar --server.address=127.0.0.1
 ```
 
 ### Task 3. Commit, push, tag
@@ -156,7 +165,7 @@ After reviewing the staged changes, commit and push.
 
 ```shell
 # git commit -m "Prepare X.Y.Z"
-git commit -m "Prepare 2.0.0"
+git commit -m "Prepare 2.2.0"
 git push -u origin main
 ```
 
@@ -166,8 +175,8 @@ After success, tag that commit.
 ```shell
 # git tag vX.Y.Z -m "X.Y.Z"
 # git push origin vX.Y.Z
-git tag v2.0.0 -m "2.0.0"
-git push origin v2.0.0
+git tag v2.2.0 -m "2.2.0"
+git push origin v2.2.0
 ```
 
 The [release workflow](./.github/workflows/release-on-tag.yml) creates a GitHub Release for a valid tag with a zero patch number.
@@ -184,7 +193,8 @@ Use only to remove an incorrect tag after confirming the version.
 
 ## Links
 
-[Unreleased]: https://github.com/denisecase/Zoo04Lab/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/denisecase/Zoo04Lab/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/denisecase/Zoo04Lab/releases/tag/v2.2.0
 [2.0.0]: https://github.com/denisecase/Zoo04Lab/releases/tag/v2.0.0
 [1.0.0]: https://github.com/denisecase/Zoo04Lab/releases/tag/v1.0.0
 
